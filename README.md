@@ -35,3 +35,5 @@ Source ROS 2 and the workspace:
 source /opt/ros/humble/setup.bash
 cd ~/ros2_ws
 source install/setup.bash
+
+ros2 launch autonomous_turtle_chaser chaser_launch.launch.py
