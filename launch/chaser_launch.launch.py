@@ -11,6 +11,13 @@ def generate_launch_description():
         output='screen'
     )
 
+    teleopr = Node(
+        package='turtlesim',
+        executable='turtle_teleop_key',
+        prefix='xterm -e',
+        output='screen'
+    )
+
     spawn = ExecuteProcess(
         cmd=[
             'ros2', 'service', 'call',
@@ -29,6 +36,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         turtlesim,
+        teleopr,
         TimerAction(period=2.0, actions=[spawn]),
         TimerAction(period=4.0, actions=[chaser])
     ])
